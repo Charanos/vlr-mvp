@@ -65,87 +65,73 @@ export function RoadmapSection() {
   return (
     <section id="roadmap" className="py-32 bg-velirion-void relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-20">
-          <h2 className="font-display font-semibold text-4xl sm:text-5xl text-white mb-6">
-            Built Today. Scaling Tomorrow. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-velirion-growth to-velirion-dawn">
-              Unstoppable in 2026.
-            </span>
-          </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
-            A clear path to decentralization and cross-chain utility. Our roadmap 
-            is built on deliverable milestones, not empty promises.
-          </p>
-        </div>
+        {/* Sticky Header & Content Wrapper */}
+        <div className="grid lg:grid-cols-2 gap-16">
+          
+          {/* Sticky Left Column: Header */}
+          <div className="relative">
+            <div className="lg:sticky lg:top-32 space-y-6">
+              
+              <h2 className="font-display font-semibold text-4xl sm:text-6xl text-white tracking-tight capitalize">
+                Our Journey this far and a look into our future
+              </h2>
+              
+              <p className="text-lg text-white/60 max-w-md leading-relaxed">
+                A roadmap built on smart utility, cross-chain infrastructure, 
+                and scalable governance for the next phase of Web3.
+              </p>
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Line */}
-          <div className="absolute left-[27px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-velirion-growth via-velirion-surge to-transparent opacity-30 md:left-1/2 md:-ml-[1px]" />
+              {/* Abstract Visual Decoration */}
+              <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] opacity-20 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-r from-velirion-surge/30 to-velirion-growth/30 blur-[100px] rounded-full mix-blend-screen" />
+              </div>
+            </div>
+          </div>
 
-          <div className="space-y-12">
-            {milestones.map((milestone, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative flex flex-col md:flex-row gap-8 ${
-                  index % 2 === 0 ? "md:flex-row-reverse" : ""
-                }`}
-              >
-                {/* Timeline Icon */}
-                <div className="absolute left-0 md:left-1/2 md:-ml-[28px] w-14 h-14 rounded-full bg-velirion-void border-4 border-velirion-void z-10 flex items-center justify-center">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
-                    milestone.status === "completed" ? "bg-velirion-growth/20 border-velirion-growth text-velirion-growth" :
-                    milestone.status === "active" ? "bg-velirion-surge/20 border-velirion-surge text-velirion-surge shadow-[0_0_15px_rgba(34,211,238,0.5)]" :
-                    "bg-white/5 border-white/20 text-white/40"
-                  }`}>
-                    {milestone.status === "completed" ? <CheckCircle2 className="w-5 h-5" /> :
-                     milestone.status === "active" ? <Clock className="w-5 h-5 animate-pulse" /> :
-                     <Circle className="w-5 h-5" />}
+          {/* Right Column: Timeline */}
+          <div className="relative pl-8 lg:pl-12 border-l border-white/10">
+            {/* Timeline Ticks (Decorational) */}
+            <div className="absolute left-0 top-0 bottom-0 w-px h-full -translate-x-[0.5px]">
+              <div className="absolute inset-0 bg-repeat-y w-4 h-full opacity-20" style={{ backgroundImage: 'linear-gradient(to bottom, white 1px, transparent 1px)', backgroundSize: '100% 20px' }}></div>
+            </div>
+
+            <div className="space-y-24 py-12">
+              {milestones.map((milestone, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="relative"
+                >
+                  {/* Quarter Indicator */}
+                  <div className="absolute -left-[49px] lg:-left-[65px] top-0 text-xs font-mono text-white/40 py-1">
+                    {milestone.quarter}
                   </div>
-                </div>
 
-                {/* Content Card */}
-                <div className="ml-16 md:ml-0 md:w-1/2">
-                  <div className={`p-6 rounded-2xl border ${
-                    milestone.status === "active" 
-                      ? "bg-white/10 border-velirion-surge/30 backdrop-blur-xl" 
-                      : "bg-white/5 border-white/10 hover:bg-white/10 transition-colors"
-                  }`}>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
-                        milestone.status === "completed" ? "bg-velirion-growth/20 text-velirion-growth" :
-                        milestone.status === "active" ? "bg-velirion-surge/20 text-velirion-surge" :
-                        "bg-white/10 text-white/60"
-                      }`}>
-                        {milestone.quarter}
-                      </span>
+                  {/* Connector Line */}
+                  <div className="absolute -left-8 lg:-left-12 top-3 w-8 lg:w-12 h-px bg-white/20" />
+
+                  <div className="group">
+                    <div className="flex items-center gap-3 mb-3">
+                      <h3 className="text-2xl font-semibold text-white uppercase tracking-wide">
+                        {milestone.title}
+                      </h3>
                       {milestone.status === "active" && (
-                        <span className="text-xs font-semibold text-velirion-surge animate-pulse">● In Progress</span>
+                        <span className="inline-block w-2 h-2 rounded-full bg-velirion-surge animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
                       )}
                     </div>
                     
-                    <h3 className="text-xl font-semibold text-white mb-4">{milestone.title}</h3>
-                    
-                    <ul className="space-y-3">
-                      {milestone.items.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-white/70">
-                          <div className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
-                            milestone.status === "completed" ? "bg-velirion-growth" :
-                            milestone.status === "active" ? "bg-velirion-surge" :
-                            "bg-white/20"
-                          }`} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="text-white/70 leading-relaxed max-w-lg">
+                      {milestone.items.join(", ")}.
+                    </p>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
+
         </div>
       </div>
     </section>

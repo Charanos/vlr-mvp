@@ -10,7 +10,8 @@ import { TokenomicsSection } from "@/components/marketing/tokenomics-section";
 import { SecuritySection } from "@/components/marketing/security-section";
 import { AppPreviewSection } from "@/components/marketing/app-preview-section";
 import { CommunitySection } from "@/components/marketing/community-section";
-import { FinalCTASection } from "@/components/marketing/final-cta-section";
+import { FAQSection } from "@/components/marketing/faq-section";
+import { VisualSeparator } from "@/components/marketing/visual-separator";
 import { MarketingLayout } from "@/components/marketing/marketing-layout";
 
 export default function HomePage() {
@@ -28,7 +29,8 @@ export default function HomePage() {
       <SecuritySection />
       <AppPreviewSection />
       <CommunitySection />
-      <FinalCTASection />
+      <FAQSection />
+      <VisualSeparator />
     </MarketingLayout>
   );
 }

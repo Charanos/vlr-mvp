@@ -28,14 +28,14 @@ export function ReferralSection() {
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column: Network Visualization */}
-          <div className="relative">
-            <div className="relative aspect-square max-w-md mx-auto">
+          <div className="relative h-[400px] flex items-center justify-center">
+            <div className="relative w-full max-w-[400px] h-[400px]">
               {/* Central Node (You) */}
               <motion.div 
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
-                className="absolute top-1/4 left-1/2 -translate-x-1/2 z-20"
+                className="absolute top-0 left-1/2 -translate-x-1/2 z-20"
               >
                 <div className="flex flex-col items-center">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-velirion-surge to-velirion-dawn p-1 shadow-xl shadow-velirion-surge/30">
@@ -46,52 +46,60 @@ export function ReferralSection() {
                 </div>
               </motion.div>
 
-              {/* Tier 1 Nodes */}
-              <div className="absolute top-1/2 left-0 w-full flex justify-between px-8 z-10">
-                {[1, 2].map((i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="flex flex-col items-center"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-velirion-surge/20 border-2 border-velirion-surge/50 flex items-center justify-center backdrop-blur-sm mb-2">
-                      <span className="font-semibold text-velirion-surge">5%</span>
-                    </div>
-                    <span className="text-xs text-white/60">Tier 1</span>
-                  </motion.div>
-                ))}
+              {/* Tier 1 Nodes - Adjusted positioning */}
+              <div className="absolute top-[140px] left-0 w-full z-10">
+                <div className="flex justify-between px-16">
+                  {[1, 2].map((i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2 }}
+                      className="flex flex-col items-center"
+                    >
+                      <div className="w-16 h-16 rounded-full bg-velirion-surge/20 border-2 border-velirion-surge/50 flex items-center justify-center backdrop-blur-sm mb-2">
+                        <span className="font-semibold text-velirion-surge">5%</span>
+                      </div>
+                      <span className="text-xs text-white/60">Tier 1</span>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
 
-              {/* Tier 2 Nodes */}
-              <div className="absolute bottom-1/4 left-0 w-full flex justify-between px-2">
-                {[1, 2, 3, 4].map((i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                    className="flex flex-col items-center"
-                  >
-                    <div className="w-12 h-12 rounded-full bg-velirion-growth/20 border-2 border-velirion-growth/50 flex items-center justify-center backdrop-blur-sm mb-2">
-                      <span className="font-semibold text-xs text-velirion-growth">2%</span>
-                    </div>
-                  </motion.div>
-                ))}
+              {/* Tier 2 Nodes - Adjusted positioning */}
+              <div className="absolute top-[280px] left-0 w-full z-10">
+                <div className="flex justify-between px-2">
+                  {[1, 2, 3, 4].map((i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.4 }}
+                      className="flex flex-col items-center"
+                    >
+                      <div className="w-12 h-12 rounded-full bg-velirion-growth/20 border-2 border-velirion-growth/50 flex items-center justify-center backdrop-blur-sm mb-2">
+                        <span className="font-semibold text-xs text-velirion-growth">2%</span>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
 
-              {/* Connecting Lines (SVG) */}
+              {/* Connecting Lines (SVG) - Redrawn to match new node positions */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-                {/* Lines would go here - simplified for code brevity */}
-                <path d="M220 100 L80 200" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                <path d="M220 100 L360 200" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                <path d="M80 200 L40 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                <path d="M80 200 L120 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                <path d="M360 200 L320 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                <path d="M360 200 L400 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                {/* Lines from You to Tier 1 */}
+                <path d="M200 80 L100 150" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                <path d="M200 80 L300 150" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                
+                {/* Lines from Tier 1 to Tier 2 (Left Branch) */}
+                <path d="M100 200 L50 290" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                <path d="M100 200 L140 290" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                
+                {/* Lines from Tier 1 to Tier 2 (Right Branch) */}
+                <path d="M300 200 L260 290" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
+                <path d="M300 200 L350 290" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
               </svg>
             </div>
           </div>

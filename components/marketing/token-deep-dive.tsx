@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, ExternalLink, Zap, Vote, Users, Lock, Globe } from "lucide-react";
+import { Check, ExternalLink, Zap, Vote, Users, Lock, Globe, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export function TokenDeepDive() {
   const utilityFeatures = [
@@ -52,13 +53,20 @@ export function TokenDeepDive() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
           {/* Left Panel - Sticky */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
+          <div className="lg:col-span-5 lg:sticky lg:top-32 h-fit space-y-8">
             <div className="relative aspect-square rounded-full bg-gradient-to-br from-velirion-dawn/20 via-velirion-surge/20 to-velirion-growth/20 blur-3xl absolute inset-0" />
             
-            <div className="relative p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl">
+            <div className="relative p-8 rounded-3xl bg-velirion-void/80 border border-white/10 backdrop-blur-xl shadow-2xl">
               <div className="flex items-center justify-center mb-8">
-                <div className="w-32 h-32 rounded-full bg-gradient-to-br from-velirion-dawn to-velirion-surge animate-pulse flex items-center justify-center shadow-2xl shadow-velirion-dawn/50">
-                  <span className="font-display font-semibold text-4xl text-white">VLR</span>
+                <div className="relative w-40 h-40 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-velirion-dawn/20 rounded-full blur-2xl animate-pulse" />
+                  <Image 
+                    src="/velirion-sm-logo.png" 
+                    alt="Velirion Logo" 
+                    width={160} 
+                    height={160} 
+                    className="relative z-10 object-contain drop-shadow-[0_0_15px_rgba(249,115,22,0.5)]"
+                  />
                 </div>
               </div>
 
@@ -97,11 +105,11 @@ export function TokenDeepDive() {
             {/* Utility Matrix */}
             <div className="space-y-8">
               <h3 className="text-2xl font-semibold text-white mb-8 flex items-center">
-                <span className="w-8 h-1 bg-velirion-surge rounded-full mr-4" />
+                <span className="w-8 h-1 bg-velirion-surge rounded-full mr-4 shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
                 Utility Framework
               </h3>
               
-              <div className="grid gap-6">
+              <div className="grid gap-4">
                 {utilityFeatures.map((feature, index) => (
                   <motion.div
                     key={index}
@@ -109,15 +117,20 @@ export function TokenDeepDive() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors"
+                    className="group p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-velirion-surge/30 hover:bg-white/10 transition-all duration-300 relative overflow-hidden"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className={`p-2 rounded-lg bg-white/5 ${feature.color}`}>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
+                    
+                    <div className="flex items-center gap-6 relative z-10">
+                      <div className={`p-4 rounded-xl bg-velirion-void border border-white/10 group-hover:scale-110 transition-transform duration-300 ${feature.color}`}>
                         <feature.icon className="w-6 h-6" />
                       </div>
-                      <div>
-                        <h4 className="text-lg font-semibold text-white mb-2">{feature.title}</h4>
-                        <p className="text-white/70 leading-relaxed text-sm">{feature.description}</p>
+                      <div className="flex-1">
+                        <h4 className="text-lg font-semibold text-white mb-1 flex items-center gap-2">
+                          {feature.title}
+                          <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-velirion-surge" />
+                        </h4>
+                        <p className="text-white/60 text-sm leading-relaxed">{feature.description}</p>
                       </div>
                     </div>
                   </motion.div>

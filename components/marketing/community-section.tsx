@@ -71,20 +71,27 @@ export function CommunitySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors relative"
+              className="p-8 rounded-3xl bg-white/5 border border-white/5 backdrop-blur-md hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-velirion-dawn/10 transition-all duration-300 relative group"
             >
-              <div className="mb-6">
-                <div className="text-velirion-surge text-4xl font-serif absolute top-6 left-6 opacity-30">"</div>
-                <p className="text-white/80 relative z-10 pt-4">{item.quote}</p>
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl" />
+              
+              <div className="mb-8 relative">
+                <div className="text-velirion-surge text-5xl font-serif absolute -top-4 -left-2 opacity-20 group-hover:opacity-40 transition-opacity">"</div>
+                <p className="text-white/90 relative z-10 pt-4 text-lg font-medium leading-relaxed italic">"{item.quote}"</p>
               </div>
               
-              <div className="flex items-center gap-4 pt-6 border-t border-white/10">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-velirion-dawn to-velirion-surge flex items-center justify-center text-white font-semibold text-sm">
-                  {item.author[1].toUpperCase()}
+              <div className="flex items-center gap-4 pt-6 border-t border-white/10 relative z-10">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-velirion-dawn to-velirion-surge p-[2px] group-hover:scale-110 transition-transform duration-300">
+                  <div className="w-full h-full rounded-full bg-velirion-void flex items-center justify-center text-white font-bold text-sm">
+                    {item.author.slice(1, 3).toUpperCase()}
+                  </div>
                 </div>
                 <div>
-                  <p className="font-semibold text-white text-sm">{item.author}</p>
-                  <p className="text-xs text-white/50">{item.followers}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-semibold text-white text-base">{item.author}</p>
+                    {index === 1 && <span className="px-2 py-0.5 rounded-full bg-velirion-surge/20 text-[10px] font-bold text-velirion-surge uppercase tracking-wide">Top</span>}
+                  </div>
+                  <p className="text-xs text-white/50 font-mono mt-0.5">{item.followers} • {item.role}</p>
                 </div>
               </div>
             </motion.div>

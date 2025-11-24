@@ -36,13 +36,13 @@ export function HeroSection() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[50vh] bg-gradient-to-t from-velirion-dawn/20 via-transparent to-transparent blur-3xl z-0 pointer-events-none" />
       
       {/* LAYER 4: Content */}
-      <div className="relative z-20 container mx-auto px-6 pt-32 text-center">
+      <div className="relative z-20 container mx-auto px-6 pt-20 text-center">
         
         {/* Floating Satellite Elements - Rebalanced positions */}
-        <FloatingBadge delay={0} x={-350} y={-200} icon={Shield} label="Security" value="Audited by CertiK" />
-        <FloatingBadge delay={1} x={200} y={-200} icon={Globe} label="Treasury" value="$2.3M Secured" />
-        <FloatingBadge delay={2} x={-400} y={200} icon={Cpu} label="Stakers" value="8,400 Active" />
-        <FloatingBadge delay={1.5} x={250} y={200} icon={Zap} label="Community" value="12,000+ Holders" />
+        <FloatingBadge delay={0} x={-420} y={-200} icon={Shield} label="Security" value="Audited by CertiK" />
+        <FloatingBadge delay={1} x={380} y={-200} icon={EthIcon} label="Treasury" value="$2.3M Secured" />
+        <FloatingBadge delay={2} x={-480} y={200} icon={SolIcon} label="Stakers" value="8,400 Active" />
+        <FloatingBadge delay={1.5} x={420} y={200} icon={Zap} label="Community" value="12,000+ Holders" />
 
         {/* Main Typography */}
         <motion.div 
@@ -55,7 +55,7 @@ export function HeroSection() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-sm text-white/80"
           >
-            <div className="w-2 h-2 rounded-full bg-velirion-dawn animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-velirion-surge animate-pulse" />
             <span className="tracking-wide uppercase text-xs font-bold">System Status: Operational</span>
           </motion.div>
 
@@ -83,7 +83,7 @@ export function HeroSection() {
               Multi-chain token ecosystem with progressive staking, viral referrals, 
               and community governance. Built for real utility on Ethereum & Solana.
             </p>
-            <p className="text-xs md:text-sm text-velirion-dawn/80 font-medium uppercase tracking-[0.2em]">
+            <p className="text-xs md:text-sm text-velirion-surge font-medium uppercase tracking-[0.2em]">
               Join 12,000+ holders generating passive income
             </p>
           </motion.div>
@@ -158,8 +158,8 @@ function FloatingBadge({ x, y, delay, icon: Icon, label, value }: { x: number, y
       }}
       className="absolute top-1/2 left-1/2 hidden xl:flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl hover:bg-white/10 transition-colors cursor-default group"
     >
-      <div className="p-2 rounded-lg bg-white/5 group-hover:bg-velirion-dawn/20 transition-colors">
-        <Icon className="w-4 h-4 text-white/80 group-hover:text-velirion-dawn" />
+      <div className="p-2 rounded-lg bg-white/5 group-hover:bg-velirion-surge/20 transition-colors">
+        <Icon className="w-4 h-4 text-white/80 group-hover:text-velirion-surge" />
       </div>
       <div className="text-left">
         <div className="text-[10px] text-white/40 uppercase tracking-wider">{label}</div>
@@ -172,4 +172,20 @@ function FloatingBadge({ x, y, delay, icon: Icon, label, value }: { x: number, y
       </svg>
     </motion.div>
   );
+}
+
+function EthIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 32C7.163 32 0 24.837 0 16S7.163 0 16 0s16 7.163 16 16-7.163 16-16 16zm7.994-13.082L16 6.584l-7.994 12.334L16 22.635l7.994-3.717zM16 24.07L8.143 20.42 16 31.42l7.857-11-7.857 3.65z"/>
+    </svg>
+  )
+}
+
+function SolIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4.95 21.36h22.1l-4.3 6.85H.65l4.3-6.85zm22.1-10.72H4.95l4.3-6.85h22.1l-4.3 6.85zm-26.4 5.36h22.1l-4.3 6.85H.65l4.3-6.85z"/>
+    </svg>
+  )
 }

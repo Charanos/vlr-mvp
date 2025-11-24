@@ -41,8 +41,8 @@ export function MarketingNavigation() {
       <div className={cn(
         "mx-auto max-w-7xl px-6 lg:px-8 transition-all duration-500",
         isScrolled 
-          ? "bg-velirion-void/80 backdrop-blur-xl border border-velirion-surge/20 shadow-2xl shadow-velirion-dawn/10 rounded-2xl mt-2"
-          : "bg-transparent"
+          ? "bg-velirion-void/60 backdrop-blur-xl border border-velirion-surge/20 shadow-2xl shadow-velirion-dawn/10 rounded-2xl mt-2"
+          : "bg-transparent pt-2"
       )}>
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -50,11 +50,11 @@ export function MarketingNavigation() {
             <Image
               src="/velirion-app-logo.png"
               alt="Velirion"
-              width={32}
-              height={32}
-              className="w-8 h-8"
+              width={36}
+              height={36}
+              className="w-10 h-10"
             />
-            <span className="uppercase font-semibold text-md text-white">
+            <span className="uppercase font-semibold font-heading text-md text-white">
               Velirion
             </span>
           </Link>
@@ -77,7 +77,7 @@ export function MarketingNavigation() {
           {/* CTA Button */}
           <div className="hidden lg:block">
             <Link href="/join">
-              <Button className="bg-velirion-dawn hover:bg-velirion-dawn/90 text-white font-medium">
+              <Button className="bg-velirion-surge hover:bg-velirion-surge/90 text-velirion-void font-medium">
                 Enter Ecosystem →
               </Button>
             </Link>
@@ -98,7 +98,7 @@ export function MarketingNavigation() {
           <div className={cn(
             "lg:hidden backdrop-blur-xl",
             isScrolled
-              ? "bg-velirion-void/90 border-t border-velirion-surge/20 rounded-b-2xl"
+              ? "bg-velirion-void/50 border-t border-velirion-surge/20 rounded-b-2xl"
               : "bg-velirion-void/95 border-t border-velirion-surge/20"
           )}>
             <div className="px-4 py-6 space-y-4">
@@ -114,7 +114,7 @@ export function MarketingNavigation() {
               ))}
 
               <Link href="/join" className="block pt-4">
-                <Button className="w-full bg-velirion-dawn hover:bg-velirion-dawn/90 text-white font-medium">
+                <Button className="w-full bg-velirion-surge hover:bg-velirion-surge/90 text-velirion-void font-medium">
                   Get started
                 </Button>
               </Link>
