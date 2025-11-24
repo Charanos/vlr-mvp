@@ -39,22 +39,6 @@ export function MarketingFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center space-x-3">
-              <Image
-                src="/velirion-app-logo.png"
-                alt="Velirion"
-                width={40}
-                height={40}
-                className="w-10 h-10"
-              />
-              <span className="font-display font-semibold text-xl text-white">
-                Velirion
-              </span>
-            </Link>
-            
-            <p className="text-sm text-white/70 max-w-sm">
-              Earn by participating, not just holding.
-            </p>
 
             {/* Social Icons */}
             <div className="flex items-center space-x-4">
@@ -155,7 +139,7 @@ export function MarketingFooter() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
             <p className="text-sm text-white/60">
-              © 2025 Velirion. Built with ❤️ in Nairobi.
+             &copy; {new Date().getFullYear()} Velirion. By Andishi
             </p>
             
             <div className="flex items-center space-x-6 text-sm">
