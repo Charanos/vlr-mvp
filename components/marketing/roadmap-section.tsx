@@ -64,6 +64,9 @@ export function RoadmapSection() {
 
   return (
     <section id="roadmap" className="py-32 bg-velirion-void relative overflow-hidden">
+      {/* Background Gradients - matching app preview section */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-velirion-surge/5 to-transparent pointer-events-none" />
+      
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         {/* Sticky Header & Content Wrapper */}
         <div className="grid lg:grid-cols-2 gap-16">
